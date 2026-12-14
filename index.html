@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arafat Anis | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f8;--ink:#0f2a3d;--soft:#4a6272;--card:#fff;--line:#c9d6de;--accent:#b84312;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1d2a;--ink:#e8f0f4;--soft:#a5bac7;--card:#132b3c;--line:#29465a;--accent:#ff8a4c;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif}
+nav,main,footer{max-width:760px;margin:auto;padding:0 20px}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;padding-top:12px}
+a{color:var(--accent)}
+nav a{padding:10px 0;font-weight:600}
+h1{font-size:clamp(3rem,15vw,6.5rem);line-height:.95;font-stretch:75%;margin:56px 0 16px}
+h2{margin:56px 0 12px;border-bottom:3px solid var(--ink);padding-bottom:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;min-height:44px;padding:8px 16px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+article{background:var(--card);border:1px solid var(--line);padding:4px 20px 12px;margin:14px 0}
+footer{padding-top:32px;padding-bottom:40px;color:var(--soft)}
+</style>
+</head>
+<body>
+<nav><a href="#about">About</a><a href="#projects">Projects</a><a href="resume.html">View My Résumé</a><a href="#connect">Connect</a></nav>
+<main>
+<section id="about">
+<h1>Arafat Anis</h1>
+<p>I’m a business student at Pacific States University, completing my bachelor’s degree. I hold an associate’s degree in business administration from Moorpark College.</p>
+<p>My interests bring together business, international vehicle trade and web development.</p>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="filters" aria-label="Filter projects">
+<button data-filter="all" aria-pressed="true">All</button>
+<button data-filter="business" aria-pressed="false">Business</button>
+<button data-filter="finance" aria-pressed="false">Finance</button>
+</div>
+<p id="count" role="status"></p>
+
+<article data-category="business">
+<h3>Car District Japan</h3>
+<p>A website for a vehicle import and export business sourcing from Japan. Sample inventory is for demonstration.</p>
+<p><strong>My contribution:</strong> I defined the business concept, design direction and content requirements.</p>
+<p><strong>Tools:</strong> HTML, CSS, JavaScript</p>
+</article>
+
+<article data-category="finance">
+<h3>SHADES Exchange</h3>
+<p>A front-end concept for a cryptocurrency exchange. Trading and balances are demo only.</p>
+<p><strong>My contribution:</strong> I planned the features, page structure and visual style.</p>
+<p><strong>Tools:</strong> HTML, CSS, JavaScript</p>
+</article>
+</section>
+
+<section id="connect">
+<h2>Connect</h2>
+<p><a href="https://www.instagram.com/arafat_aniss">Instagram</a></p>
+</section>
+</main>
+<footer>© 2026 Arafat Anis</footer>
+
+<script>
+// INTERACTIVE FEATURE: project filter
+const buttons = document.querySelectorAll('[data-filter]');
+const projects = document.querySelectorAll('article[data-category]');
+const count = document.getElementById('count');
+
+function filterProjects(choice) {
+  let shown = 0;
+  // Loop: check every project
+  for (const project of projects) {
+    // Conditional: does it match the chosen category?
+    if (choice === 'all' || project.dataset.category === choice) {
+      project.hidden = false;
+      shown++;
+    } else {
+      project.hidden = true;
+    }
+  }
+  count.textContent = 'Showing ' + shown + ' of ' + projects.length + ' projects';
+  for (const button of buttons) {
+    button.setAttribute('aria-pressed', button.dataset.filter === choice);
+  }
+}
+
+for (const button of buttons) {
+  button.addEventListener('click', () => filterProjects(button.dataset.filter));
+}
+filterProjects('all');
+</script>
+</body>
+</html>
